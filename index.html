@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244b3e">
+<title>Entrelinhas — Catálogo e reservas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f7f1;--ink:#263f34;--green:#244b3e;--muted:#70796b;--line:#dde2d4;--lime:#dce8bc;--white:#fffefa;--serif:"Playfair Display",serif;--body:"DM Sans",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--body);background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;transition:transform .2s,background .2s}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:not-allowed}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid #8aa963;outline-offset:4px}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.icon{width:20px;height:20px;vertical-align:middle;flex-shrink:0}
+header{border-bottom:1px solid var(--line)}.header{min-height:90px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;background:var(--green);color:var(--lime);border-radius:12px;display:grid;place-items:center}.brand strong{font-size:23px;letter-spacing:-1px}.brand small{display:block;text-transform:uppercase;letter-spacing:2px;font-size:9px;margin-top:3px;color:var(--muted)}nav{display:flex;gap:30px;font-size:12px;color:var(--muted)}nav a:hover{color:var(--green)}.outline{background:transparent;border:1px solid #c7d1bf;color:var(--green);border-radius:6px;padding:11px 16px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:9px}.outline:hover{background:#e7ecde}.count{background:var(--green);color:white;border-radius:50%;min-width:20px;height:20px;display:grid;place-items:center;font-size:10px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:60px;padding:60px 0 45px}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:8px}.dot{height:6px;width:6px;background:#829a60;border-radius:50%;display:inline-block}.hero h1{font:500 clamp(42px,5vw,65px)/1.12 var(--serif);letter-spacing:-2px;margin:20px 0}.hero h1 em{color:#718754;font-weight:500}.hero p{font-size:14px;line-height:1.8;color:var(--muted);max-width:420px}.hero .primary{margin-top:13px}.primary{display:inline-flex;justify-content:center;align-items:center;gap:10px;background:var(--green);color:white;border:1px solid var(--green);border-radius:6px;padding:13px 20px;font-size:12px;font-weight:600}.primary:hover{background:#39654d}.art{position:relative;height:295px;background:#e8eddd;border-radius:150px 150px 8px 8px;overflow:hidden}.art:before,.art:after{content:"";border:1px solid #cbd7b6;border-radius:50%;position:absolute;width:230px;height:230px;left:30px;top:25px}.art:after{width:300px;height:300px;left:-5px;top:-10px}.art svg{position:relative;width:100%;height:100%;z-index:1}.art-caption{position:absolute;right:23px;top:40px;font-size:9px;letter-spacing:1.5px;line-height:1.8;color:#718066;z-index:2}
+.stats{border-block:1px solid var(--line);display:flex;align-items:center;gap:35px;padding:21px 0}.stat{display:flex;align-items:center;gap:10px}.stat strong{font-size:25px;letter-spacing:-1px}.stat span{font-size:11px;color:var(--muted)}.stat+.stat{padding-left:35px;border-left:1px solid var(--line)}.stats-note{margin-left:auto;font-size:11px;color:#657951}.catalog{padding:40px 0 55px}.heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}h2{font:500 32px var(--serif);letter-spacing:-1px;margin:0 0 7px}.heading p{font-size:12px;color:var(--muted);margin:0}.demo{font-size:10px;color:#617247;background:#eaf0de;border:1px solid #d5dfc3;padding:6px 9px;border-radius:4px;white-space:nowrap}.search-row{display:flex;gap:12px}.search-field{position:relative;flex:1}.search-field svg{position:absolute;left:16px;top:16px;color:#85917a}.search-field input{height:52px;width:100%;padding:0 15px 0 47px;border:1px solid #d1d9c8;border-radius:7px;background:var(--white);font-size:13px;color:var(--ink)}input::placeholder{color:#929b8a}.filters{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:8px 14px;font-size:11px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:30px}.chip:hover{background:#e8eddf}.chip.active{background:var(--green);color:white;border-color:var(--green)}.check{display:flex;align-items:center;gap:7px;font-size:11px;white-space:nowrap;color:var(--muted)}input[type=checkbox]{accent-color:var(--green)}.results{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:19px;margin-top:23px;font-size:11px;color:var(--muted)}.results strong{color:var(--ink)}.results select{background:transparent;border:0;color:var(--ink);padding:5px;font-size:11px}
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:20px}.book{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;animation:reveal .6s both;transition:transform .25s,box-shadow .25s}.book:hover{transform:translateY(-5px);box-shadow:0 12px 28px #29433212}.visual{height:215px;position:relative;display:grid;place-items:center;background:var(--stage);overflow:hidden}.visual:after{content:"";position:absolute;width:130px;height:12px;bottom:24px;background:#293b3529;border-radius:50%;filter:blur(7px)}.badge{position:absolute;top:12px;left:12px;background:#fffefae8;padding:5px 8px;font-size:9px;border-radius:4px;display:flex;align-items:center;gap:5px;z-index:2}.badge .dot{width:5px;height:5px}.badge.out .dot{background:#b18065}.cover{background:var(--cover);color:var(--letter);width:118px;height:166px;padding:15px 13px 11px 17px;border-left:5px solid #00000018;position:relative;display:flex;flex-direction:column;transform:rotate(-6deg);border-radius:2px 4px 4px 2px;box-shadow:6px 5px 0 -2px #e9e2ce,10px 12px 16px #293c342e;z-index:1}.book:nth-child(even) .cover{transform:rotate(5deg)}.cover:before{content:"";position:absolute;inset:6px;border:1px solid currentColor;opacity:.25}.cover small{font-size:6px;text-transform:uppercase;letter-spacing:.8px}.cover-title{font:500 19px/1.15 var(--serif);margin-top:13px;position:relative}.ornament{font:40px var(--serif);margin:auto;line-height:1}.edition{font-size:5px;letter-spacing:1px}.content{padding:18px}.category{font-size:8px;letter-spacing:1.4px;text-transform:uppercase;color:#7a866b;font-weight:700}.content h3{font-size:14px;letter-spacing:-.3px;line-height:1.5;margin:7px 0 4px}.author{font-size:11px;color:var(--muted);margin:0}.stock{font-size:10px;color:#68814e;margin:15px 0 11px}.stock.out{color:#a07d68}.actions{border-top:1px solid #e9ece2;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:7px}.text-btn{background:none;border:0;padding:6px 0;font-size:10px;font-weight:600;color:var(--green)}.text-btn:hover{text-decoration:underline}.reserve-btn{padding:8px 11px;font-size:10px}.empty{grid-column:1/-1;text-align:center;padding:50px;border:1px dashed var(--line);color:var(--muted)}
+.how{background:#eaf0df;border:1px solid #d9e3cb;border-radius:8px;margin-top:32px;padding:29px;display:grid;grid-template-columns:1fr 2fr;gap:35px}.how h3{font:500 24px var(--serif);margin:0 0 7px}.how p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step-number{font:24px var(--serif);color:#7d9162}.steps h4{font-size:11px;margin:8px 0 5px}.demo-note{font-size:10px;line-height:1.8;color:var(--muted);margin-top:18px}footer{border-top:1px solid var(--line);padding:25px 0}.footer{display:flex;justify-content:space-between;gap:20px;font-size:10px;color:var(--muted)}.footer strong{font-size:13px;color:var(--green)}.footer p{margin:6px 0}
+dialog{width:min(570px,calc(100% - 32px));max-height:90dvh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:28px;color:var(--ink);box-shadow:0 25px 90px #183a3430}dialog::backdrop{background:#193c346d;backdrop-filter:blur(5px)}.modal-head{display:flex;justify-content:space-between;align-items:start;gap:20px}.modal-head h2{font-size:27px;line-height:1.3}.close{border:0;background:#e6ecdc;border-radius:50%;width:32px;height:32px;flex-shrink:0;color:var(--green);font-size:22px}.modal-body{font-size:13px;line-height:1.8;color:var(--muted);margin-top:15px}.modal-body label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin:13px 0 5px}.modal-body input:not([type=checkbox]){width:100%;border:1px solid #cbd5bf;border-radius:5px;padding:12px;background:var(--white);color:var(--ink)}.modal-body .check{white-space:normal;align-items:start;line-height:1.6;margin:18px 0}.notice{background:#eaf0df;padding:13px;border-radius:6px;font-size:12px}.modal-body strong{color:var(--ink)}.modal-body .primary{margin-top:12px}.message{color:#976347;font-size:12px;min-height:18px}.confirmation{text-align:center;padding:10px 0}.success-icon{width:58px;height:58px;border:1px solid #c9d8b6;background:#e7efd9;color:var(--green);border-radius:50%;display:grid;place-items:center;margin:0 auto 15px;font-size:26px}.code{display:block;font-size:24px;font-weight:700;letter-spacing:3px;color:var(--green);background:#e9eedf;padding:14px;margin:20px 0;border:1px dashed #a8ba8f;border-radius:5px}.reservation{border-top:1px solid var(--line);padding:18px 0}.reservation h3{font-size:14px;margin:0 0 5px;color:var(--ink)}.reservation p{margin:4px 0;font-size:12px}.reservation .outline{margin-top:10px}.status{font-size:10px;color:#6e8555}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:13px 20px;border-radius:8px;background:var(--green);color:white;font-size:12px;z-index:5;box-shadow:0 10px 30px #16372930;max-width:90%;display:none}.toast.visible{display:block}.hero>div{animation:reveal .7s both}.hero .art{animation-delay:.12s}@keyframes reveal{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}
+@media(max-width:950px){.books{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.hero{gap:25px}.hero h1{font-size:49px}.stats-note{display:none}.how{grid-template-columns:1fr}.art{height:270px}nav{gap:18px}}
+@media(max-width:650px){.wrap{width:calc(100% - 32px)}.header{min-height:76px}.brand strong{font-size:20px}.brand small{font-size:8px}.logo{width:36px;height:36px}nav{display:none}.header>.outline{padding:9px 10px;font-size:10px;gap:6px}.header>.outline .icon{display:none}.hero{grid-template-columns:1fr;padding:35px 0 28px;gap:26px}.hero h1{font-size:45px}.hero p{font-size:13px}.art{height:225px;border-radius:120px 120px 8px 8px}.stats{justify-content:space-between;gap:10px;padding:17px 0}.stat{gap:6px}.stat strong{font-size:20px}.stat span{font-size:9px}.stat+.stat{padding-left:12px}.catalog{padding-top:30px}.heading{gap:10px}.heading h2{font-size:28px}.heading p{font-size:11px}.demo{font-size:8px}.search-row{gap:8px}.search-row .primary{padding:12px 15px}.search-field input{font-size:11px}.filters{flex-direction:column;align-items:start;gap:14px}.chip{font-size:10px;padding:7px 11px}.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.visual{height:185px}.cover{width:102px;height:146px;padding:13px 10px 10px 13px}.cover-title{font-size:16px}.ornament{font-size:33px}.content{padding:13px}.content h3{font-size:12px}.actions{align-items:start;flex-direction:column}.reserve-btn{width:100%}.how{padding:20px;gap:20px}.steps{gap:12px}.steps p{font-size:10px}.footer{flex-direction:column;gap:12px}dialog{padding:23px}.results{font-size:10px}.results select{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="book-icon" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="bookmark-icon" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+<header>
+<div class="wrap header">
+<a class="brand" href="#catalogo"><span class="logo"><svg class="icon"><use href="#book-icon"/></svg></span><span><strong>entrelinhas</strong><small>Biblioteca escolar</small></span></a>
+<nav aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#como-funciona">Como reservar</a></nav>
+<button class="outline" id="my-reservations"><svg class="icon"><use href="#bookmark-icon"/></svg>Minhas reservas <span class="count" id="reservation-count">0</span></button>
+</div>
+</header>
+<main class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+<div>
+<div class="eyebrow"><span class="dot"></span>Descubra. Reserve. Leia.</div>
+<h1 id="hero-title">Uma nova história.<br>Um lugar <em>para você.</em></h1>
+<p>Encontre seu próximo livro, reserve um exemplar e retire na biblioteca. Sua próxima descoberta está a poucas páginas daqui.</p>
+<a href="#catalogo" class="primary">Encontrar minha próxima leitura <span aria-hidden="true">↗</span></a>
+</div>
+<div class="art" aria-hidden="true">
+<span class="art-caption">HISTÓRIAS ESPERAM.<br>RESERVE A SUA.</span>
+<svg viewBox="0 0 450 295" fill="none">
+<ellipse cx="225" cy="268" rx="155" ry="10" fill="#ccd6bc"/>
+<path d="M346 245c0-53 9-94 28-132M352 191c-22-3-37-18-38-36 24 0 38 18 38 36M363 156c-4-24 4-42 25-46 2 23-8 38-25 46M350 219c22 1 39-10 44-27-24-4-39 9-44 27" fill="#9fb287" stroke="#788f62" stroke-width="2"/>
+<path d="M336 242h36l-5 27h-26z" fill="#b77e58"/>
+<g transform="translate(78 237) rotate(-3)"><rect width="233" height="25" rx="3" fill="#254c3e"/><path d="M17 5h204v15H17z" fill="#e9e7cf"/><path d="M30 10h177m-177 5h177" stroke="#c6c8ae"/></g>
+<g transform="translate(103 214) rotate(2)"><rect width="204" height="24" rx="3" fill="#bc784f"/><path d="M13 5h179v14H13z" fill="#f2e6cf"/><path d="M23 10h159" stroke="#d6c7aa"/></g>
+<g transform="translate(135 70) rotate(11 80 80)">
+<path d="M5 6h72c18 0 28 5 34 12 15-12 33-15 61-15v147c-26-2-44 3-61 13-16-10-36-15-58-13H5z" fill="#babfa0"/>
+<path d="M0 0h70c20 0 33 5 39 14v143c-17-10-38-13-58-12H0z" fill="#fbf6df"/>
+<path d="M109 14c18-13 36-17 57-15v145c-22-2-41 3-57 13z" fill="#e8e2c8"/>
+<path d="M109 14v143" stroke="#c4bba0" stroke-width="2"/>
+<path d="M15 26h50m-50 8h61m-61 8h61m-61 8h44m-44 22h61m-61 8h61m-61 8h43m46-55 29-7m-29 16 29-7m-29 16 29-7m-29 16 25-6m-25 27 29-7m-29 16 29-7" stroke="#bbb497" stroke-width="2"/>
+<path d="m71 1 6 92 9-9 8 5-7-84" fill="#b87550"/>
+</g>
+<path d="m94 112 4-12 4 12 12 4-12 4-4 12-4-12-12-4z" fill="#97aa75"/>
+<path d="M124 62v12m-6-6h12" stroke="#8fa36a" stroke-width="2"/>
+<circle cx="316" cy="70" r="4" fill="#afbf8b"/>
+</svg>
+</div>
+</section>
+<section class="stats" aria-label="Resumo do acervo">
+<div class="stat"><strong id="title-count">8</strong><span>títulos no acervo</span></div>
+<div class="stat"><strong id="copy-count">0</strong><span>exemplares livres</span></div>
+<div class="stat"><strong>24h</strong><span>para retirar sua reserva</span></div>
+<span class="stats-note">Consulta livre · Retirada presencial</span>
+</section>
+<section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+<div class="heading"><div><h2 id="catalog-title">Explore o acervo</h2><p>Escolha uma leitura. A gente guarda seu lugar.</p></div><span class="demo">Demonstração local</span></div>
+<form class="search-row" id="search-form" role="search">
+<div class="search-field"><svg class="icon"><use href="#search-icon"/></svg><input id="search" type="search" placeholder="Busque por título, autor ou assunto..." aria-label="Pesquisar por título, autor ou assunto"></div>
+<button class="primary">Buscar</button>
+</form>
+<div class="filters"><div class="chips" id="categories" aria-label="Filtrar por assunto"></div><label class="check"><input type="checkbox" id="available-only">Somente disponíveis para reserva</label></div>
+<div class="results"><span id="result-count" role="status" aria-live="polite"></span><select id="sort" aria-label="Ordenar livros"><option value="title">Título (A–Z)</option><option value="stock">Mais disponíveis</option><option value="author">Autor (A–Z)</option></select></div>
+<div class="books" id="books"></div>
+<aside class="how" id="como-funciona">
+<div><h3>Sua leitura, em três passos.</h3><p>A reserva guarda um exemplar por 24 horas. A retirada e o registro do empréstimo acontecem na biblioteca.</p></div>
+<div class="steps">
+<div><span class="step-number">01</span><h4>Escolha um livro</h4><p>Explore os assuntos e confira os exemplares livres.</p></div>
+<div><span class="step-number">02</span><h4>Faça sua reserva</h4><p>Confirme a solicitação e guarde seu comprovante.</p></div>
+<div><span class="step-number">03</span><h4>Retire na biblioteca</h4><p>Apresente o código antes do prazo de 24 horas.</p></div>
+</div>
+</aside>
+<p class="demo-note">Versão de teste: as reservas funcionam apenas neste navegador e não são enviadas à escola. Não utilize dados reais. Para uso institucional, é necessário integrar autenticação de estudantes, reservas privadas e controle de estoque transacional ao banco de dados. Nenhum e-mail de confirmação é enviado.</p>
+</section>
+</main>
+<footer><div class="wrap footer"><div><strong>entrelinhas</strong><p>Biblioteca escolar · Conhecimento que conecta.</p></div><span>Catálogo público · Reserva online · Retirada presencial</span></div></footer>
+<dialog id="modal" aria-labelledby="modal-title">
+<div class="modal-head"><h2 id="modal-title"></h2><button class="close" id="close-modal" aria-label="Fechar janela">×</button></div>
+<div class="modal-body" id="modal-body"></div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+// Esta versão é demonstrativa: não grava dados pessoais nem comunica reservas à escola.
+// O banco real deve descontar empréstimos E reservas ativas com bloqueio transacional.
+const $ = id => document.getElementById(id);
+const escapeHTML = text => String(text ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const normalized = text => String(text).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const books = [
+{id:"1",title:"Dom Casmurro",author:"Machado de Assis",subject:"Literatura",year:1899,free:4,description:"Bento Santiago revisita a juventude, o amor por Capitu e as incertezas da memória em um dos grandes romances da literatura brasileira.",colors:["#e7e8db","#354c3d","#f0e5bd"],symbol:"✦"},
+{id:"2",title:"O Pequeno Príncipe",author:"Antoine de Saint-Exupéry",subject:"Literatura",year:1943,free:6,description:"Uma viagem por pequenos planetas e grandes perguntas sobre amizade, cuidado e o que realmente importa.",colors:["#eee3d4","#b98554","#fff0ce"],symbol:"☼"},
+{id:"3",title:"A Hora da Estrela",author:"Clarice Lispector",subject:"Literatura",year:1977,free:0,description:"A história de Macabéa, uma jovem nordestina no Rio de Janeiro, em uma reflexão sobre existência, linguagem e desigualdade.",colors:["#e4e8df","#eee7cc","#50634a"],symbol:"❧"},
+{id:"4",title:"Uma Breve História do Tempo",author:"Stephen Hawking",subject:"Ciências",year:1988,free:3,description:"Uma introdução aos mistérios do espaço, do tempo e dos buracos negros, para quem tem curiosidade pelo universo.",colors:["#e3e8e9","#4b6677","#f2e7cc"],symbol:"☾"},
+{id:"5",title:"O Diário de Anne Frank",author:"Anne Frank",subject:"História",year:1947,free:5,description:"O registro de uma adolescente durante a Segunda Guerra Mundial, preservando sonhos, reflexões e esperança.",colors:["#ebe2dc","#944b3d","#f2e0b8"],symbol:"✧"},
+{id:"6",title:"O Homem que Calculava",author:"Malba Tahan",subject:"Matemática",year:1938,free:6,description:"As aventuras de Beremiz Samir unem histórias, enigmas e raciocínio matemático em uma viagem cheia de descobertas.",colors:["#e4e8d7","#7a845c","#fcf0d0"],symbol:"∞"},
+{id:"7",title:"História da Arte",author:"E. H. Gombrich",subject:"Artes",year:1950,free:3,description:"Um percurso por artistas, épocas e formas de expressão para descobrir como as imagens contam nossa história.",colors:["#eae1d9","#bf9b78","#414d3e"],symbol:"❦"},
+{id:"8",title:"Capitães da Areia",author:"Jorge Amado",subject:"Literatura",year:1937,free:8,description:"Nas ruas de Salvador, um grupo de meninos enfrenta a vida com companheirismo. Um romance sobre infância e injustiça social.",colors:["#e1e7df","#315d52","#f1e6c0"],symbol:"◈"}
+];
+const storageKey = "entrelinhas-reservas-v2";
+let category = "Todos", reservations = [], storageAvailable = true, toastTimer;
+const modal = $("modal");
+const dateFormat = date => new Date(date).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
+// Guarda apenas códigos, títulos vinculados e prazos; nunca nome ou RA.
+function readReservations(){
+  try{
+    const parsed=JSON.parse(localStorage.getItem(storageKey)||"[]");
+    reservations=Array.isArray(parsed)?parsed.filter(r=>r&&books.some(b=>b.id===r.bookId)&&typeof r.code==="string"&&/^[A-Z0-9-]{1,40}$/.test(r.code)&&Number.isFinite(r.expiresAt)&&Number.isFinite(r.createdAt)&&["active","cancelled"].includes(r.status)):[];
+  }catch{reservations=[];storageAvailable=false;}
+}
+function persist(){
+  try{localStorage.setItem(storageKey,JSON.stringify(reservations));return true;}
+  catch{storageAvailable=false;return false;}
+}
+function activeReservations(){return reservations.filter(r=>r.status==="active"&&r.expiresAt>Date.now());}
+function available(book){return Math.max(0,book.free-activeReservations().filter(r=>r.bookId===book.id).length);}
+function alreadyReserved(book){return activeReservations().some(r=>r.bookId===book.id);}
+function toast(text){clearTimeout(toastTimer);$("toast").textContent=text;$("toast").classList.add("visible");toastTimer=setTimeout(()=>$("toast").classList.remove("visible"),4500);}
+function openModal(title,html){$("modal-title").textContent=title;$("modal-body").innerHTML=html;if(!modal.open)modal.showModal();}
+$("close-modal").onclick=()=>modal.close();
+modal.addEventListener("click",e=>{
+  if(e.target!==modal)return;
+  const r=modal.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+});
+function renderCategories(){
+  $("categories").innerHTML=["Todos",...new Set(books.map(b=>b.subject))].map(subject=>`<button class="chip ${category===subject?"active":""}" data-category="${escapeHTML(subject)}" aria-pressed="${category===subject}">${escapeHTML(subject)}</button>`).join("");
+}
+function render(){
+  $("title-count").textContent=books.length;
+  $("copy-count").textContent=books.reduce((sum,book)=>sum+available(book),0);
+  $("reservation-count").textContent=activeReservations().length;
+  const term=normalized($("search").value.trim());
+  const list=books.filter(b=>(category==="Todos"||b.subject===category)&&(!$("available-only").checked||available(b)>0)&&normalized(`${b.title} ${b.author} ${b.subject}`).includes(term));
+  list.sort((a,b)=>$("sort").value==="stock"?available(b)-available(a):($("sort").value==="author"?a.author:a.title).localeCompare($("sort").value==="author"?b.author:b.title,"pt-BR"));
+  $("result-count").innerHTML=`<strong>${list.length} ${list.length===1?"livro encontrado":"livros encontrados"}</strong> no acervo`;
+  $("books").innerHTML=list.length?list.map((b,i)=>{
+    const stock=available(b),own=alreadyReserved(b);
+    return `<article class="book" style="--stage:${b.colors[0]};--cover:${b.colors[1]};--letter:${b.colors[2]};animation-delay:${i*.04}s">
+      <div class="visual" aria-hidden="true"><span class="badge ${stock?"":"out"}"><span class="dot"></span>${own?"Reservado por você":stock?"Disponível":"Indisponível"}</span><div class="cover"><small>${escapeHTML(b.author)}</small><span class="cover-title">${escapeHTML(b.title)}</span><span class="ornament">${b.symbol}</span><span class="edition">Biblioteca · Entrelinhas</span></div></div>
+      <div class="content"><span class="category">${escapeHTML(b.subject)}</span><h3>${escapeHTML(b.title)}</h3><p class="author">${escapeHTML(b.author)}</p><p class="stock ${stock?"":"out"}">${stock?`${stock} ${stock===1?"exemplar livre":"exemplares livres"}`:"Nenhum exemplar livre"}</p><div class="actions"><button class="text-btn" data-details="${b.id}" aria-label="Detalhes de ${escapeHTML(b.title)}">Ver detalhes ↗</button><button class="primary reserve-btn" data-reserve="${b.id}" ${!stock||own?"disabled":""}>${own?"Já reservado":stock?"Reservar":"Indisponível"}</button></div></div>
+    </article>`;
+  }).join(""):`<div class="empty"><h3>Nenhum livro encontrado</h3><p>Tente outro título, autor ou assunto.</p><button class="outline" id="reset-search">Limpar filtros</button></div>`;
+  if($("reset-search"))$("reset-search").onclick=()=>{$("search").value="";$("available-only").checked=false;category="Todos";renderCategories();render();};
+}
+$("categories").onclick=e=>{const b=e.target.closest("[data-category]");if(b){category=b.dataset.category;renderCategories();render();}};
+$("search-form").onsubmit=e=>{e.preventDefault();render();};
+$("search").oninput=render;$("sort").onchange=render;$("available-only").onchange=render;
+$("books").onclick=e=>{
+  const reserve=e.target.closest("[data-reserve]");
+  const detail=e.target.closest("[data-details]");
+  if(reserve){reservationForm(reserve.dataset.reserve);return;}
+  if(detail){
+    const book=books.find(b=>b.id===detail.dataset.details);
+    openModal(book.title,`<span class="category">${escapeHTML(book.subject)}</span><p><strong>${escapeHTML(book.author)}</strong> · ${book.year}</p><p>${escapeHTML(book.description)}</p><p><strong>${available(book)}</strong> exemplares livres para reserva.</p><div class="notice">Reserva válida por 24 horas. Retirada presencial. Esta é uma simulação local, sem comunicação com a escola.</div><button class="primary" id="detail-reserve" ${!available(book)||alreadyReserved(book)?"disabled":""}>${alreadyReserved(book)?"Você já reservou este livro":"Reservar este livro"}</button>`);
+    $("detail-reserve").onclick=()=>reservationForm(book.id);
+  }
+};
+function reservationForm(bookId){
+  readReservations();
+  const book=books.find(b=>b.id===bookId);
+  if(!book||!available(book)){toast("Este livro não possui exemplares livres.");render();return;}
+  if(alreadyReserved(book)){showReservations();return;}
+  openModal("Reserve sua próxima leitura",`
+    <span class="category">${escapeHTML(book.subject)}</span><h3 style="color:var(--ink);margin:7px 0 2px">${escapeHTML(book.title)}</h3><p style="margin-top:0">${escapeHTML(book.author)}</p>
+    <div class="notice">Um exemplar ficará separado por <strong>24 horas</strong> nesta simulação. Após o prazo, ele volta automaticamente ao catálogo.</div>
+    <form id="reserve-form">
+      <label for="student-name">Nome fictício do estudante</label><input id="student-name" name="name" autocomplete="off" maxlength="80" minlength="3" placeholder="Ex.: Ana de Teste" required>
+      <label for="student-ra">RA fictício</label><input id="student-ra" name="ra" autocomplete="off" maxlength="30" minlength="3" placeholder="Ex.: TESTE-2026" required>
+      <label class="check"><input type="checkbox" required><span>Entendo que esta reserva é <strong>apenas demonstrativa</strong> e não garante uma retirada real na escola.</span></label>
+      <button class="primary" id="confirm-reservation">Confirmar reserva <span aria-hidden="true">→</span></button>
+      <p class="message" id="reserve-message" role="status"></p>
+      <p style="font-size:10px">Nome e RA são usados apenas na tela de confirmação e não são salvos. Não informe dados reais.</p>
+    </form>`);
+  $("reserve-form").onsubmit=async e=>{
+    e.preventDefault();
+    const form=e.target,button=$("confirm-reservation"),message=$("reserve-message");
+    const name=form.elements.name.value.trim(),ra=form.elements.ra.value.trim();
+    if(name.length<3||ra.length<3){message.textContent="Preencha nome e RA fictícios com pelo menos 3 caracteres.";return;}
+    button.disabled=true;
+    const perform=()=>{
+      readReservations();
+      if(!storageAvailable)throw new Error("O armazenamento local está indisponível. Autorize-o no navegador para testar reservas.");
+      if(alreadyReserved(book))throw new Error("Você já possui uma reserva ativa deste livro.");
+      if(available(book)<1)throw new Error("O último exemplar já foi reservado. Escolha outro título.");
+      const bytes=new Uint8Array(5);crypto.getRandomValues(bytes);
+      const code="EL-"+Array.from(bytes,n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
+      const reservation={bookId,code,createdAt:Date.now(),expiresAt:Date.now()+24*60*60*1000,status:"active"};
+      reservations.push(reservation);
+      if(!persist()){reservations.pop();throw new Error("Não foi possível salvar a reserva. Tente novamente.");}
+      return reservation;
+    };
+    try{
+      // Web Locks evita reservas concorrentes entre abas deste mesmo navegador.
+      const reservation=navigator.locks?await navigator.locks.request(storageKey,perform):perform();
+      render();
+      confirmation(reservation,name);
+    }catch(error){message.textContent=error.message;button.disabled=false;render();}
+  };
+}
+function confirmation(reservation,name){
+  const book=books.find(b=>b.id===reservation.bookId);
+  openModal("Reserva demonstrativa confirmada",`<div class="confirmation"><div class="success-icon" aria-hidden="true">✓</div><p><strong>${escapeHTML(name)}</strong>, sua próxima história está separada nesta simulação.</p><h3 style="color:var(--ink)">${escapeHTML(book.title)}</h3><p>Prazo para retirada simulada:<br><strong>${dateFormat(reservation.expiresAt)}</strong></p><span class="code">${escapeHTML(reservation.code)}</span><p style="font-size:11px">Guarde o código. Esta reserva não foi enviada à biblioteca e não tem validade institucional.</p><button class="primary" id="download-receipt">Baixar comprovante</button> <button class="outline" id="view-reservations">Minhas reservas</button></div>`);
+  $("download-receipt").onclick=()=>downloadReceipt(reservation);
+  $("view-reservations").onclick=showReservations;
+}
+function downloadReceipt(reservation){
+  const book=books.find(b=>b.id===reservation.bookId);
+  const blob=new Blob([`ENTRELINHAS — COMPROVANTE DEMONSTRATIVO\n\nLivro: ${book.title}\nAutor: ${book.author}\nCódigo: ${reservation.code}\nCriada em: ${dateFormat(reservation.createdAt)}\nPrazo: ${dateFormat(reservation.expiresAt)}\n\nSIMULAÇÃO LOCAL. Não enviada à escola. Não garante retirada real.\n`],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download=`reserva-${reservation.code}.txt`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast("Comprovante demonstrativo baixado.");
+}
+function showReservations(){
+  readReservations();render();
+  const list=[...reservations].sort((a,b)=>b.createdAt-a.createdAt);
+  openModal("Minhas reservas",`<p>Reservas deste navegador. Seus dados pessoais não são armazenados.</p><div class="notice">Somente demonstração: nenhuma reserva foi enviada à escola.</div>${list.length?list.map(r=>{
+    const book=books.find(b=>b.id===r.bookId),active=r.status==="active"&&r.expiresAt>Date.now();
+    const status=r.status==="cancelled"?"Cancelada":active?"Ativa · retirada em até 24h":"Expirada · exemplar liberado";
+    return `<article class="reservation"><span class="status">${status}</span><h3>${escapeHTML(book.title)}</h3><p>Código: <strong>${escapeHTML(r.code)}</strong></p><p>Prazo: ${dateFormat(r.expiresAt)}</p>${active?`<button class="outline" data-cancel="${escapeHTML(r.code)}">Cancelar reserva</button> <button class="text-btn" data-download="${escapeHTML(r.code)}">Baixar comprovante</button>`:""}</article>`;
+  }).join(""):`<div class="confirmation"><p>Você ainda não tem reservas.</p><p>Explore o acervo e escolha sua próxima leitura.</p><button class="primary" id="back-catalog">Explorar catálogo</button></div>`}`);
+  if($("back-catalog"))$("back-catalog").onclick=()=>{modal.close();$("catalogo").scrollIntoView({behavior:"smooth"});};
+  $("modal-body").onclick=async e=>{
+    const cancel=e.target.closest("[data-cancel]"),download=e.target.closest("[data-download]");
+    if(download){const r=reservations.find(r=>r.code===download.dataset.download);if(r)downloadReceipt(r);return;}
+    if(!cancel)return;
+    if(!confirm("Cancelar esta reserva e liberar o exemplar?"))return;
+    const operation=()=>{
+      readReservations();
+      const r=reservations.find(r=>r.code===cancel.dataset.cancel);
+      if(!r||r.status!=="active"||r.expiresAt<=Date.now())return;
+      r.status="cancelled";
+      if(!persist()){r.status="active";throw new Error("Não foi possível salvar o cancelamento.");}
+    };
+    try{if(navigator.locks)await navigator.locks.request(storageKey,operation);else operation();showReservations();toast("Reserva cancelada. Exemplar liberado.");}
+    catch(error){toast(error.message);}
+  };
+}
+$("my-reservations").onclick=showReservations;
+modal.addEventListener("close",()=>{$("modal-body").onclick=null;});
+// Atualiza a disponibilidade quando outra aba altera uma reserva.
+window.addEventListener("storage",e=>{if(e.key===storageKey){readReservations();render();}});
+setInterval(()=>render(),60000);
+readReservations();renderCategories();render();
+</script>
+</body>
+</html>
